@@ -26,3 +26,4 @@ Whoever runs it can technically see the screenshots that pass through, so only u
 Every push to `main` builds it: GitHub repo, **Actions**, latest run, **shake-shot-apk**.
 To pre-fill your server address, add a repository variable `SERVER_URL`
 (Settings, Secrets and variables, Actions, Variables).
+# Shake-Shot
