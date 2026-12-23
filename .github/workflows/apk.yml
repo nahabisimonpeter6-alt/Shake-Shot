@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,7 +17,13 @@ jobs:
       - run: gradle assembleDebug
         env:
           SERVER_URL: ${{ vars.SERVER_URL }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shake-shot-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk shake-shot.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest shake-shot.apk --clobber
+          else
+            gh release create latest shake-shot.apk --title "Shake Shot" --notes "Download shake-shot.apk and install it."
+          fi
